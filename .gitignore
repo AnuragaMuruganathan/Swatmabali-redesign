@@ -11,3 +11,6 @@ swatmabali-backup-public-original/
 swatmabali-unused-assets/
 shots*.png
 UI-UX-AUDIT.html
+
+.vercel
+.env*
