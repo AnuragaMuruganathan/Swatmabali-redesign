@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/*
+  Swatma design tokens — taken from the original swatmabali.com theme
+  (sage #7fb5a3 family, dusty rose #b97a8a, warm cream backgrounds) and
+  deepened only where text needs WCAG AA contrast.
+*/
+@theme {
+  --color-sage-50: #f2f7f4;
+  --color-sage-100: #e4efea;
+  --color-sage-200: #c9e0d6;
+  --color-sage-300: #a6cbbd;
+  --color-sage-400: #7fb5a3; /* original primary */
+  --color-sage-500: #6da994; /* logo green */
+  --color-sage-600: #4f8f78; /* headings */
+  --color-sage-700: #447f6b; /* footer / top bar */
+  --color-sage-800: #3d7663; /* buttons */
+  --color-sage-900: #2f5d4e;
+  --color-sage-950: #1f3a30;
+
+  --color-rose-300: #dcb3bd;
+  --color-rose-400: #c68a97;
+  --color-rose-500: #b97a8a; /* original accent */
+  --color-rose-700: #9a5b6e; /* accent buttons */
+
+  --color-cream-50: #fbfaf7;
+  --color-cream-100: #faf8f3;
+  --color-cream-200: #f7f4ee;
+  --color-cream-300: #efebe2;
+  --color-line: #e8ece8;
+  --color-ink: #2f3a35;
+  --color-ink-soft: #3f4a45;
+  --color-muted: #4e5954;
+
+  --font-body: Candara, var(--font-rosario), "Segoe UI", system-ui, sans-serif;
+  /* one typeface site-wide: the logo's Candara (Rosario where Candara isn't installed) */
+  --font-ui: var(--font-body);
+  --font-serif: var(--font-body);
+  --font-accent: var(--font-body);
+
+  --radius-card: 1.25rem;
+  --radius-soft: 2rem;
+
+  --shadow-soft: 0 1px 2px rgb(47 93 78 / 0.04), 0 8px 24px -8px rgb(47 93 78 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(47 93 78 / 0.05), 0 18px 40px -12px rgb(47 93 78 / 0.22);
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.9s var(--ease-calm) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-cream-100);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    /* Candara ships only regular + bold; a hairline stroke gives body text a touch more weight */
+    -webkit-text-stroke: 0.2px currentColor;
+  }
+  /* headings read as a medium weight: the stroke scales with the type size */
+  h1, h2, h3, h4 { -webkit-text-stroke: 0.014em currentColor; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-body);
+    color: var(--color-sage-900);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
+    letter-spacing: -0.005em;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-sage-200); color: var(--color-sage-950); }
+  :focus-visible {
+    outline: 2px solid var(--color-sage-800);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img, video { max-width: 100%; }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 92rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) { .container-x { padding-inline: 1.5rem; } }
+  @media (min-width: 1280px) { .container-x { padding-inline: 2rem; } }
+
+  .section { padding-block: clamp(2rem, 4vw, 3.5rem); }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-sage-800);
+  }
+
+  /* the signature short rule under Swatma headings */
+  .rule {
+    display: block;
+    width: 3.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-sage-400);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 0.25s var(--ease-calm), color 0.25s var(--ease-calm),
+      border-color 0.25s var(--ease-calm), transform 0.25s var(--ease-calm), box-shadow 0.25s var(--ease-calm);
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--color-sage-800); color: #fff; }
+  .btn-primary:hover { background: var(--color-sage-900); box-shadow: var(--shadow-soft); }
+  .btn-rose { background: var(--color-rose-700); color: #fff; }
+  .btn-rose:hover { background: #864b5d; box-shadow: var(--shadow-soft); }
+  .btn-outline { border: 1px solid var(--color-sage-400); color: var(--color-sage-800); background: transparent; }
+  .btn-outline:hover { background: var(--color-sage-800); border-color: var(--color-sage-800); color: #fff; }
+  .btn-light { background: rgb(255 255 255 / 0.95); color: var(--color-sage-900); }
+  .btn-light:hover { background: #fff; box-shadow: var(--shadow-lift); }
+
+  .card {
+    background: #fff;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.35s var(--ease-calm), transform 0.35s var(--ease-calm);
+  }
+  .card-hover:hover { box-shadow: var(--shadow-lift); transform: translateY(-4px); }
+
+  .img-zoom img { transition: transform 1.1s var(--ease-calm); }
+  .img-zoom:hover img { transform: scale(1.05); }
+
+  /* arch frame used for the contact image on the original site */
+  .arch { border-radius: 999px 999px 1.25rem 1.25rem; overflow: hidden; }
+
+  .footer-title {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    transition: background-color 0.25s;
+  }
+  .lb-btn:hover { background: rgb(255 255 255 / 0.25); }
+
+  .select-chevron {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233d7663' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px;
+  }
+
+  /* CMS rich text */
+  .prose-swatma { color: var(--color-ink-soft); font-size: 1.0625rem; }
+  .prose-swatma > * + * { margin-top: 1.1em; }
+  .prose-swatma h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin-top: 2.2em; color: var(--color-sage-900); }
+  .prose-swatma h3 { font-size: 1.4rem; margin-top: 1.9em; color: var(--color-sage-800); }
+  .prose-swatma h4 { font-size: 1.15rem; margin-top: 1.6em; color: var(--color-sage-800); }
+  .prose-swatma strong { color: var(--color-ink); font-weight: 700; }
+  .prose-swatma a { color: var(--color-sage-800); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-swatma ul, .prose-swatma ol { padding-left: 0; list-style: none; }
+  .prose-swatma li { position: relative; padding-left: 1.6rem; margin-top: 0.45em; }
+  .prose-swatma li::before {
+    content: ""; position: absolute; left: 0.2rem; top: 0.68em;
+    width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--color-sage-400);
+  }
+  .prose-swatma .lead { font-family: var(--font-accent); font-style: italic; font-size: 1.6rem; line-height: 1.35; color: var(--color-sage-800); }
+  .prose-swatma ul.checks { display: grid; gap: 0.4rem 1.5rem; }
+  @media (min-width: 640px) { .prose-swatma ul.checks, .prose-swatma h3 + ul { grid-template-columns: 1fr 1fr; display: grid; column-gap: 1.5rem; } }
+  .prose-swatma ul.checks li::before {
+    content: "✓"; background: none; width: auto; height: auto; top: 0; left: 0.1rem;
+    color: var(--color-sage-600); font-weight: 700;
+  }
+  .prose-swatma blockquote {
+    border-left: 3px solid var(--color-sage-300); padding-left: 1.25rem;
+    font-family: var(--font-accent); font-style: italic; font-size: 1.35rem; color: var(--color-sage-800);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* scroll reveal (progressive: content is visible if JS never runs) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--ease-calm), transform 0.9s var(--ease-calm);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}

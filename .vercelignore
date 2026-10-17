@@ -1,0 +1,10 @@
+# Keep Vercel uploads small. Vercel already skips node_modules/.next by default; listed for clarity.
+node_modules
+.next
+*.tsbuildinfo
+
+# Audit report (not part of the site)
+UI-UX-AUDIT.html
+swatmabali-backup-public-original
+swatmabali-unused-assets
+shots*.png
